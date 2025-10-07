@@ -1,0 +1,190 @@
+:root {
+  --primary-blue: #0b43ff;
+  --light-blue-bg: #e6eafe;
+  --card-white: #ffffff;
+  --page-grad-start: #b8a9ff;
+  --page-grad-end: #d7f0ff;
+  --shadow: 0 6px 18px rgba(10, 20, 40, 0.08);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+.səhifə {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #a89eff 0%, #d6edff 100%);
+  padding-bottom: 60px;
+}
+
+.kart {
+  background: var(--card-white);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Sol panel */
+.sol-panel {
+  border: 4px solid rgba(11, 67, 255, 0.15);
+  padding: 24px;
+  min-height: 360px;
+}
+
+.növbə-siyahı {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.növbə-item {
+  background: var(--light-blue-bg);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  user-select: none;
+}
+.növbə-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(10, 20, 40, 0.06);
+}
+.növbə-item.aktiv {
+  outline: 4px solid rgba(11, 67, 255, 0.12);
+}
+
+.plate {
+  width: 338px;
+  height: 56px;
+  font-weight: 800;
+  font-size: 32px;
+  color: #000;
+  letter-spacing: 1px;
+}
+.sayi {
+  font-weight: 800;
+  font-size: 34px;
+  color: #120af4;
+}
+
+/* SAĞ PANEL */
+.sag-panel {
+  min-height: 585px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.real-saat {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-weight: 700;
+  font-size: 28px;
+  color: #000000;
+}
+
+.oval-wrap {
+  width: 239px;
+  height: 185px;
+  border-radius: 50%;
+  background: #0b43f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+  padding-bottom: 10px;
+}
+
+.oval-sayi {
+  border-radius: 50%;
+  background: #0b43ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+}
+.aktiv-plate {
+  width: 322;
+  height: 56;
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 35px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  padding-top: 30px;
+  opacity: 1;
+  top: 652px;
+  left: 1375px;
+}
+
+.vaxt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  width: 122;
+  height: 58;
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 37px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  opacity: 1;
+  top: 765px;
+  left: 1346px;
+  padding-top: 30px;
+}
+
+.vaxt-label {
+  font-weight: 600;
+  color: #000000;
+}
+
+.vaxt-txt {
+  font-weight: 700;
+  color: #000;
+}
+.footer-logo {
+  width: 428;
+  height: 79;
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 35px;
+  line-height: 100%;
+  color: #7d7f88;
+  padding-top: 10px;
+  padding-left: 185px;
+}
+
+/* Responsiv */
+@media (max-width: 768px) {
+  .plate {
+    font-size: 22px;
+  }
+  .sayi {
+    font-size: 26px;
+  }
+  .oval-sayi {
+    width: 180px;
+    height: 120px;
+    font-size: 42px;
+  }
+  .aktiv-plate {
+    font-size: 32px;
+  }
+  .vaxt-label,
+  .vaxt-txt {
+    font-size: 28px;
+  }
+}
