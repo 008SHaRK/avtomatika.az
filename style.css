@@ -2,17 +2,25 @@
   --primary-blue: #0b43ff;
   --light-blue-bg: #e6eafe;
   --card-white: #ffffff;
-  --page-grad-start: #b8a9ff;
-  --page-grad-end: #d7f0ff;
   --shadow: 0 6px 18px rgba(10, 20, 40, 0.08);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial;
 }
 
+body,
+html {
+  margin: 0;
+  padding: 0;
+}
+
 .səhifə {
   min-height: 100vh;
   background: linear-gradient(180deg, #a89eff 0%, #d6edff 100%);
-  padding-bottom: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
 .kart {
@@ -20,13 +28,22 @@
   border-radius: 18px;
   box-shadow: var(--shadow);
   overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  max-width: 1200px;
+  width: 100%;
+  min-height: 600px; /* sabit height əvəzinə min-height */
+  position: relative; /* footer logo üçün referans */
 }
 
 /* Sol panel */
 .sol-panel {
   border: 4px solid rgba(11, 67, 255, 0.15);
   padding: 24px;
-  min-height: 360px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .növbə-siyahı {
@@ -46,36 +63,39 @@
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   user-select: none;
 }
+
 .növbə-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(10, 20, 40, 0.06);
 }
+
 .növbə-item.aktiv {
   outline: 4px solid rgba(11, 67, 255, 0.12);
 }
 
 .plate {
-  width: 338px;
-  height: 56px;
   font-weight: 800;
   font-size: 32px;
   color: #000;
   letter-spacing: 1px;
 }
+
 .sayi {
   font-weight: 800;
   font-size: 34px;
   color: #120af4;
 }
 
-/* SAĞ PANEL */
+/* Sağ panel */
 .sag-panel {
-  min-height: 585px;
+  position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 25px;
+  min-height: 100%;
 }
 
 .real-saat {
@@ -98,7 +118,7 @@
   color: #fff;
   font-size: 48px;
   font-weight: 800;
-  padding-bottom: 10px;
+  margin-bottom: 20px;
 }
 
 .oval-sayi {
@@ -110,20 +130,16 @@
   color: #fff;
   font-size: 48px;
   font-weight: 800;
+  width: 100px;
+  height: 100px;
 }
+
 .aktiv-plate {
-  width: 322;
-  height: 56;
   font-family: Inter;
   font-weight: 700;
-  font-style: Bold;
   font-size: 35px;
-  line-height: 100%;
-  letter-spacing: 0%;
   padding-top: 30px;
-  opacity: 1;
-  top: 652px;
-  left: 1375px;
+  text-align: center;
 }
 
 .vaxt-row {
@@ -131,18 +147,10 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 20px;
-  width: 122;
-  height: 58;
   font-family: Inter;
   font-weight: 700;
-  font-style: Bold;
   font-size: 37px;
-  line-height: 100%;
-  letter-spacing: 0%;
-  opacity: 1;
-  top: 765px;
-  left: 1346px;
-  padding-top: 30px;
+  justify-content: center;
 }
 
 .vaxt-label {
@@ -154,20 +162,36 @@
   font-weight: 700;
   color: #000;
 }
+
+/* Footer logo - container sağ alt künc */
 .footer-logo {
-  width: 428;
-  height: 79;
   font-family: Inter;
   font-weight: 400;
-  font-style: Regular;
   font-size: 35px;
-  line-height: 100%;
   color: #7d7f88;
-  padding-top: 10px;
-  padding-left: 185px;
+  position: absolute;
+  bottom: 0;
+  right: 120px;
+  margin: 4px;
+  z-index: 15;
 }
 
-/* Responsiv */
+/* RESPONSİV */
+@media (max-width: 1024px) {
+  .kart {
+    flex-direction: column;
+    height: auto;
+  }
+  .footer-logo {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 28px;
+  }
+}
+
 @media (max-width: 768px) {
   .plate {
     font-size: 22px;
@@ -175,16 +199,45 @@
   .sayi {
     font-size: 26px;
   }
-  .oval-sayi {
+  .oval-wrap {
     width: 180px;
     height: 120px;
+  }
+  .oval-sayi {
+    width: 80px;
+    height: 80px;
     font-size: 42px;
   }
   .aktiv-plate {
-    font-size: 32px;
+    font-size: 28px;
   }
   .vaxt-label,
   .vaxt-txt {
-    font-size: 28px;
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plate {
+    font-size: 20px;
+  }
+  .sayi {
+    font-size: 22px;
+  }
+  .oval-wrap {
+    width: 150px;
+    height: 100px;
+  }
+  .oval-sayi {
+    width: 70px;
+    height: 70px;
+    font-size: 36px;
+  }
+  .aktiv-plate {
+    font-size: 24px;
+  }
+  .vaxt-label,
+  .vaxt-txt {
+    font-size: 22px;
   }
 }
